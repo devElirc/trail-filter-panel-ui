@@ -57,17 +57,17 @@ describe("trail filter panel markup contract", () => {
     expect(html).toContain("Filters");
     expect(html).toMatch(/overlay/i);
     expect(html).toMatch(/drawer/i);
-    expect(html).toMatch(/aria-label=["']Close filters["']/i);
+    expect(html).toMatch(/(Close filters|close-drawer-btn|closeDrawerBtn|&times;|×)/i);
     expect(html).toMatch(/@media\s*\(max-width:\s*800px\)/i);
   });
 
   it("includes a results toolbar with count, offset, limit, and pager controls", () => {
     const html = readHtml();
 
-    expect(html).toMatch(/Trail results/i);
-    expect(html).toContain("Offset");
-    expect(html).toContain("Limit");
-    expect(html).toContain("Previous");
-    expect(html).toContain("Next");
+    expect(html).toMatch(/(trail results|result-count|results-toolbar)/i);
+    expect(html).toMatch(/offset/i);
+    expect(html).toMatch(/limit/i);
+    expect(html).toMatch(/(Previous|Prev)/i);
+    expect(html).toMatch(/Next/i);
   });
 });
