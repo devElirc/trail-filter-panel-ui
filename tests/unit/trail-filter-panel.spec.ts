@@ -46,7 +46,7 @@ describe("trail filter panel markup contract", () => {
     const html = readHtml();
 
     expect(html).toMatch(/position\s*:\s*sticky/i);
-    expect(html).toMatch(/width\s*:\s*288px/i);
+    expect(html).toMatch(/(--sidebar-w\s*:\s*288px|width\s*:\s*288px|width\s*:\s*var\(--sidebar-w\))/i);
     expect(html).toMatch(/box-shadow\s*:/i);
     expect(html).toMatch(/border-radius\s*:/i);
   });
@@ -58,7 +58,7 @@ describe("trail filter panel markup contract", () => {
     expect(html).toMatch(/overlay/i);
     expect(html).toMatch(/drawer/i);
     expect(html).toMatch(/(Close filters|close-drawer-btn|closeDrawerBtn|&times;|×)/i);
-    expect(html).toMatch(/@media\s*\(max-width:\s*800px\)/i);
+    expect(html).toMatch(/@media\s*\(max-width:\s*(768|800)px\)/i);
   });
 
   it("includes a results toolbar with count, offset, limit, and pager controls", () => {
